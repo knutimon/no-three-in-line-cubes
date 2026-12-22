@@ -2,6 +2,10 @@
 
 **Knut-Martin Rasmussen · 22 December 2026 · Version 1.1.0**
 
+**[Read the illustrated data note (PDF, 5 pages)](No-three-in-line-cubes-v1.1.0.pdf)** · [Download coordinates and code (ZIP)](https://github.com/knutimon/no-three-in-line-cubes/releases/download/v1.1.0/no-three-in-line-cubes-v1.1.0.zip)
+
+Page 2 shows how replacing one point with three raises the count from 530 to 532. Page 3 maps all 532 points across the 22 layers of the cube.
+
 For each side n, select grid points from {0,…,n−1}³ with no three on any straight line. Lines in every direction count, including triples with unequal spacing. Each file proves a lower bound on the maximum a(n). The sets do not establish the exact maximum for any of these sizes.
 
 | Side n | Verified size | Reference, 21 Dec | Increase | Construction |
