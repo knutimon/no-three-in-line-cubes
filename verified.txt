@@ -1,0 +1,11 @@
+n = 14: 248 points, no three on a line
+n = 15: 284 points, no three on a line
+n = 16: 312 points, no three on a line
+n = 17: 344 points, no three on a line
+n = 18: 380 points, no three on a line
+n = 19: 416 points, no three on a line
+n = 20: 456 points, no three on a line
+n = 21: 504 points, no three on a line
+n = 22: 530 points, no three on a line
+n = 23: 568 points, no three on a line
+n = 24: 608 points, no three on a line
