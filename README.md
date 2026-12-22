@@ -1,76 +1,71 @@
-# No three in line in integer cubes of side 14 to 24
+# No three in line in large cubes
 
-**Knut-Martin Rasmussen · 22 December 2026 · Version 1.1.0**
+**[Read the illustrated data note (PDF, 6 pages)](No-three-in-line-cubes-v1.2.0.pdf)** · [Download coordinates and code (ZIP)](https://github.com/knutimon/no-three-in-line-cubes/releases/download/v1.2.0/no-three-in-line-cubes-v1.2.0.zip)
 
-**[Read the illustrated data note (PDF, 5 pages)](No-three-in-line-cubes-v1.1.0.pdf)** · [Download coordinates and code (ZIP)](https://github.com/knutimon/no-three-in-line-cubes/releases/download/v1.1.0/no-three-in-line-cubes-v1.1.0.zip)
+Pick points from an n × n × n grid so that no three of them lie on one straight line. The line can go in any direction, and the three points don't have to be evenly spaced. How many points can you get? The exact answer is known only up to n = 6 ([OEIS A399138](https://oeis.org/A399138)). For larger cubes people publish the largest sets they have found.
 
-Page 2 shows how replacing one point with three raises the count from 530 to 532. Page 3 maps all 532 points across the 22 layers of the cube.
+This dataset gives eleven lower bounds for n = 14 to 24. Version 1.2.0 replaces the 608 points for n = 24 with a new set of **616 points**. The ten other sets are unchanged. Claude found the configurations with help from Codex and wrote most of this page. The exact maxima remain open in this work.
 
-For each side n, select grid points from {0,…,n−1}³ with no three on any straight line. Lines in every direction count, including triples with unequal spacing. Each file proves a lower bound on the maximum a(n). The sets do not establish the exact maximum for any of these sizes.
+| n | Baseline | Surface method | Symmetry search | File |
+| --: | --: | --: | --: | :-- |
+| 14 | 242 | 223 | **248** | [n14.txt](sets/n14.txt) |
+| 15 | 266 | 268 | **284** | [n15.txt](sets/n15.txt) |
+| 16 | 296 | 289 | **312** | [n16.txt](sets/n16.txt) |
+| 17 | 314 | 338 | **344** | [n17.txt](sets/n17.txt) |
+| 18 | 344 | 360 | **380** | [n18.txt](sets/n18.txt) |
+| 19 | 361 | 386 | **416** | [n19.txt](sets/n19.txt) |
+| 20 | 372 | 438 | **456** | [n20.txt](sets/n20.txt) |
+| 21 | 424 | **504** | 488 | [n21.txt](sets/n21.txt) |
+| 22 | 484 | **532** | 524 | [n22.txt](sets/n22.txt) |
+| 23 | 529 | 537 | **568** | [n23.txt](sets/n23.txt) |
+| 24 | 529 | **616** | 596 | [n24.txt](sets/n24.txt) |
 
-| Side n | Verified size | Reference, 21 Dec | Increase | Construction |
-| ---: | ---: | ---: | ---: | :--- |
-| 14 | [248](sets/n14.txt) | 242 | +6 | Symmetry search |
-| 15 | [284](sets/n15.txt) | 266 | +18 | Symmetry search |
-| 16 | [312](sets/n16.txt) | 296 | +16 | Symmetry search |
-| 17 | [344](sets/n17.txt) | 314 | +30 | Symmetry search |
-| 18 | [380](sets/n18.txt) | 344 | +36 | Symmetry search |
-| 19 | [416](sets/n19.txt) | — | — | Symmetry search |
-| 20 | [456](sets/n20.txt) | — | — | Symmetry search |
-| 21 | [504](sets/n21.txt) | — | — | Modified quadric |
-| 22 | [532](sets/n22.txt) | — | — | Symmetric equation with one deletion and seven additions |
-| 23 | [568](sets/n23.txt) | — | — | Symmetry search |
-| 24 | [608](sets/n24.txt) | — | — | Modified quadric |
+The number in bold is the size of the set in the file. The baselines for 14 to 18 come from [Ryan Shankar's notes](https://github.com/RyGuy108/conjecture-lab/blob/f18340adfe70e62557817374d22ab95789f7abdd/problems/cube_no_three_in_line/RESULT.md), dated 21 December 2026. For 19 to 24 we computed comparison values from [Kudriashov’s construction, Proposition 3.1](https://arxiv.org/abs/2609.25133). It gives p² points when the side p is prime. That is 361 for 19 and 529 for 23. The set for 23 also fits in the cube with side 24, and cut down to n = 20, 21 and 22 it still has 372, 424 and 484 points.
 
-The comparisons use [the Conjecture Lab table dated 21 December 2026](https://github.com/RyGuy108/conjecture-lab/blob/f18340adfe70e62557817374d22ab95789f7abdd/problems/cube_no_three_in_line/RESULT.md#outcome). Its author describes the earlier bounds as preliminary. A dash means the cited table has no entry for that side. We make no claim of worldwide priority. For context see [OEIS A399138](https://oeis.org/A399138) and [Kudriashov’s prime-side construction](https://arxiv.org/abs/2609.25133).
+These baselines are reference values. We make no claim of priority. The formula can be adjusted to cubes that are a little smaller or larger than the prime, and for most of these sizes it then gives a good deal more. The program [quadric.cpp](quadric.cpp) tries thousands of variants, removes points that are in the way and adds new ones where there is room. Except for 22 and 24, the Surface method column shows the best results from that. Longer runs may give a few points more.
 
-## The 22-cube
+The sets with 532 and 616 points were made separately, from one variant each. For 532, seven points were added and one was taken out. The one with 616 uses a smaller prime, 19, so the points sit closer together. It starts with 680 points, but 118 lines have three or four of them. After 68 points were taken out there was room for four new ones. For n = 21, 22 and 24 the formula beat the search, so those three sets come from it. [formula.md](formula.md) explains how it works and lists the commands for the numbers that are not in bold.
 
-Keep the triples in {0,…,21}³ satisfying
+## What the results establish
 
-    x² + y² + z² − xy − yz − zx ≡ x + y + z + 2   (mod 23).
+The sets are valid, but they are probably not the largest possible. Few people seem to have searched cubes this big. The runs behind Shankar's numbers took from half a minute to four minutes, and the notes say that the numbers for 14 to 18 are "surely far from optimal". The ones here may well be beaten soon too. For side 24, symmetry search gave 596, a surface modulo 23 gave 608, and a different surface modulo 19 gave 616 after the changes described above. For 15 and 23 the best result came up in only one run, so there is probably more to find there. For 21, 22 and 24 the surface method gave larger sets than our symmetry search.
 
-This gives 526 points. The four sites (18,19,19), (19,18,19), (19,19,18) and (20,20,20) can all be added. The resulting 530 points are the configuration from [version 1.0.0](https://github.com/knutimon/no-three-in-line-cubes/blob/v1.0.0/sets/n22.txt).
+No set can have more than 2n² points, because each of the n² columns of the grid has room for two at most. For n = 14 that gives 392, so the true answer is somewhere from 248 to 392.
 
-**Version 1.1.0 reaches 532.** Remove (7,7,7) from those 530 points. Add (0,0,7), (0,7,0) and (7,0,0). The other ten configurations are unchanged.
+For n = 8 to 13 Claude used comparison sets with 94, 117, 138, 164, 194 and 222 points, all from other people's projects. The same search program matched all of them except n = 9, where it stopped at 116. For n = 8 it had to do without the symmetry described below. The commands are at the end of [formula.md](formula.md).
 
-**Two restricted maxima.** The [exhaustive check](check22.py) establishes the following facts for these specific sets.
-
-1. Keeping all 526 base points, the unique largest extension has 530 points.
-2. Keeping at least 529 of the specified 530 points, the unique largest configuration has 532 points. Every configuration with 533 or more must therefore omit at least two points of that 530-point set.
-
-For each pair of occupied sites, divide the difference vector by the greatest common divisor of its components. Stepping in both directions from one site visits every grid point on their line. For each empty site, record all pairs that would block its addition. With the original 530 points there is no unblocked site. A single deletion releases a site precisely when the deleted point belongs to every pair blocking it. Only (7,7,7) releases three sites, no deletion releases more, and a line check confirms that all three sites work together. This proves the second statement without assuming any symmetry. It leaves the unrestricted maximum open.
-
-    python3 make22.py > out.txt
-    python3 check22.py
-    python3 verify.py sets/n22.txt
-
-The separate [mathematical note](bounds.md) gives two constructions for cubes just below any odd prime side length. They use classical finite geometry. At prime 23 the formulas alone give 500 and 526 points for sides 21 and 22. The listed configurations improve on these counts by 4 and 6 points, respectively.
-
-## Check all eleven results
-
-The files in [sets](sets) have three comment lines followed by integer coordinates. The Python and JavaScript programs use different tests. Either one can check the files independently, with no external libraries. Run the commands from this directory.
+## Check them
 
     python3 verify.py sets/*.txt
     node verify.js sets/*.txt
 
-Both programs check coordinate limits and reject duplicate points. Python tests the integer cross product of the displacement vectors for every triple. It examines 168,531,820 triples across the eleven sets. Node.js checks for repeated unoriented primitive directions from each point. Both checks passed for all eleven files. See [the recorded output](verified.txt). For an optional file integrity check on macOS run `shasum -a 256 -c SHA256SUMS`.
+The first program tries every group of three points and takes about a minute. The second one looks at directions instead, shares no code with the first and is done in a second or two. You need Python 3 or Node, nothing else. The commands are for macOS and Linux. [verified.txt](verified.txt) shows what they print.
 
-## Reproduce the searches
+## How the search works
 
-Use a C++17 compiler for the search programs. The third line in each point file records the command to generate it. Choose a different output filename for each run if you want to keep the intermediate files.
+For these cubes the symmetry search starts with symmetric sets. The points then come in groups, where each point is a rotation or mirror image of the others, so there are a few hundred groups to choose from instead of thousands of single points. For n = 14 to 17 Claude used the 12 symmetries you get by swapping the axes and reflecting in the centre, the same ones Shankar used. For n = 18 and up the 24 symmetries of a regular tetrahedron worked better.
 
-    c++ -std=c++17 -O3 search.cpp -o search
-    c++ -std=c++17 -O3 quadric.cpp -o quadric
-    ./search 14 diag 1000 1 1001 out.txt
-    ./quadric 24 23 1 100776 out.txt
+The program starts with nothing and turns groups on and off at random. Three points on a line are allowed along the way, but each case counts against the set, and the program gets stricter and stricter until the set settles. This is called simulated annealing. At the end it removes what is still wrong and adds any free points.
 
-On the machine used for this snapshot we regenerated all eleven files byte for byte with the included programs.
+The method is not new. [Umit Kaan Usta's project](https://github.com/umitkaanusta/no-three-in-cube) used a symmetry and simulated annealing for n = 9, and there too Claude ran the search. [Shankar's log from 21 December](https://github.com/RyGuy108/conjecture-lab/blob/f18340adfe70e62557817374d22ab95789f7abdd/problems/cube_no_three_in_line/sessions/2026-12-21-sym-tabu-12-18.md) mentions annealing over groups of symmetric points as something to try for the larger cubes.
 
-The symmetry search uses simulated annealing on orbits of grid points, followed by repair and extension. The quadric search transforms surfaces modulo a prime, adapts them to the desired grid, repairs conflicts and adds compatible points. Reproduction of a heuristic search can depend on the compiler and floating-point arithmetic. Verification of a supplied point list uses only integer calculations in the relevant range.
+The third line of each file in `sets` is the command that makes it again. You need a C++ compiler for that, except for n = 22 and 24, which only need Python. The last two lines here make the sets for n = 14 and n = 21 in a few seconds.
 
-## Provenance
+    c++ -O3 -std=c++17 search.cpp -o search
+    c++ -O3 -std=c++17 quadric.cpp -o quadric
+    ./search 14 diag 1000 1 1001 out14.txt
+    ./quadric 21 23 1 100842 out21.txt
 
-Knut-Martin Rasmussen initiated the project. Claude (Anthropic) produced the search software, the Python and JavaScript verifiers, the point sets for sides 14–21, 23 and 24, and the symmetric equation for side 22. Claude and Codex (OpenAI) both obtained the original 530-point set for side 22. Claude found the change that gives 532. Codex verified the new configuration, wrote the exhaustive checks for the two restricted maxima, developed the accompanying general constructions from the project’s formulas and assembled this release. The verification is computational. This snapshot has not been peer reviewed.
+The others take up to a minute, except n = 23, which takes a few minutes. The programs print nothing until they are done. On another computer the search may end up with a different set, because small rounding differences can send it another way.
 
-The data, accompanying text and code are distributed under the [MIT license](LICENSE).
+## Who made this
+
+I teach guitar in Bergen, Norway, and I am not a mathematician. In December 2026 I gave Claude, which is made by Anthropic, a list of unsolved problems and asked which of them it could solve. It could not solve any of them. One was this puzzle for a 7 × 7 × 7 cube, and that led it to look at larger cubes, where fewer people had searched.
+
+Claude wrote the search programs and both check programs, ran the searches and looked up what others had published. Claude found the surface and the 616-point set for side 24 and wrote [make24.py](make24.py). Codex, from OpenAI, checked the work, found four of the extra points for n = 22, wrote [bounds.md](bounds.md) and the two small programs for n = 22, prepared the illustrated data note and put the first version of this page together.
+
+I can't judge the mathematics myself. That is why the check programs are here. An AI wrote them too, but they are short, and you can write your own from the rule at the top. They check the sets, not the proofs in [formula.md](formula.md) and [bounds.md](bounds.md).
+
+You can use everything on this page freely under the [MIT license](LICENSE).
+
+Knut-Martin Rasmussen, 22 December 2026

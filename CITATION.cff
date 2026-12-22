@@ -5,7 +5,7 @@ title: "No three in line in integer cubes of side 14 to 24"
 authors:
   - family-names: "Rasmussen"
     given-names: "Knut-Martin"
-version: "1.1.0"
+version: "1.2.0"
 date-released: "2026-12-22"
 license: MIT
 url: "https://github.com/knutimon/no-three-in-line-cubes"
