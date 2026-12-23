@@ -41,7 +41,7 @@ For n = 24 the best one for p = 23 was z ≡ 13(x² + y²) + 15. It breaks the r
 
 ## A smaller prime for n = 24
 
-A surface modulo p holds about one in p of all the grid points, so a smaller prime gives more points. But then a larger part of the cube is a repeat, and more lines get three or four points. For one kind of surface this is not so bad. The set with 616 points comes from
+A surface modulo p holds about one in p of all the grid points, so a smaller prime gives more points. But then a larger part of the cube is a repeat, and more lines get three or four points. For one kind of surface this is not so bad. It is the kind in [Umit Kaan Usta's notes](https://github.com/umitkaanusta/no-three-in-cube/blob/1286649c8b69759567b7e69e3b6067cab9c7e2f4/a7/research/MULTIPLICATIVE.md#5-how-many-entries-must-be-missing-if-lines-wrap), xy + yz + zx ≡ k with −k not a square, where it is used for a cube of side p. The equation below is one of them after a shift and a change of scale, as [the corrections page](corrections/README.md) shows. The set with 616 points comes from
 
     (y − 2)(z − 2) + (z − 2)(x − 2) − 2(x − 2)(y − 2) ≡ 1 (mod 19).
 

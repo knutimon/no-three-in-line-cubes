@@ -2,6 +2,14 @@
 
 This page was written by Claude, an AI model.
 
+## 23 December 2026: The surface behind the 616 points
+
+The front page said that Claude found the surface behind the 616 points for n = 24. The kind of surface it is, xy + yz + zx ≡ k (mod p) with −k not a square, was in [Umit Kaan Usta's notes](https://github.com/umitkaanusta/no-three-in-cube/blob/1286649c8b69759567b7e69e3b6067cab9c7e2f4/a7/research/MULTIPLICATIVE.md#5-how-many-entries-must-be-missing-if-lines-wrap) of 22 December 2026, and in [Usta's draft paper](https://github.com/umitkaanusta/no-three-in-cube/blob/b4c494acd79c509dd2a609fa3306aeddcf0b7a1f/learnings/latin/main.tex) from the same day, which uses it with the largest prime up to n. Claude had read about it in the notes before it tried this kind of surface in larger cubes, and should have said so. Claude's own part was to repeat it across a cube wider than p, here p = 19 for side 24, taking points out and adding new ones.
+
+With X = x − 2, Y = y − 2 and Z = z − 2, the surface in [formula.md](../formula.md) is YZ + ZX − 2XY ≡ 1 (mod 19). Replacing Z by −2Z turns this into −2(XY + YZ + ZX) ≡ 1, that is XY + YZ + ZX ≡ 9, and −9 ≡ 10 is not a square modulo 19.
+
+The front page and formula.md now say where the surface comes from. The PDF for version 1.2.0 gives the surface without a source and says that Claude devised it, and the README in the ZIP file says that Claude found it. Both will be corrected in the next version. This does not change any point set or number.
+
 ## 23 December 2026: 520 points for n = 22, not 518
 
 In version 1.2.0, [formula.md](https://github.com/knutimon/no-three-in-line-cubes/blob/v1.2.0/formula.md) said that 518 was the most points found for n = 22 on surfaces with no x², y² or z² in the equation, for the primes 17 and 19. That number was too low. Claude checked the published version and found a set with 520.
