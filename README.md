@@ -2,9 +2,11 @@
 
 **[Read the illustrated data note (PDF, 6 pages)](No-three-in-line-cubes-v1.2.0.pdf)** · [Download coordinates and code (ZIP)](https://github.com/knutimon/no-three-in-line-cubes/releases/download/v1.2.0/no-three-in-line-cubes-v1.2.0.zip)
 
+The PDF and the ZIP file are from 22 December 2026. [Corrections](corrections/README.md) made after that have their own page.
+
 Pick points from an n × n × n grid so that no three of them lie on one straight line. The line can go in any direction, and the three points don't have to be evenly spaced. How many points can you get? The exact answer is known only up to n = 6 ([OEIS A399138](https://oeis.org/A399138)). For larger cubes people publish the largest sets they have found.
 
-This dataset gives eleven lower bounds for n = 14 to 24. Version 1.2.0 replaces the 608 points for n = 24 with a new set of **616 points**. The ten other sets are unchanged. Claude found the configurations with help from Codex and wrote most of this page. The exact maxima remain open in this work.
+This dataset gives eleven lower bounds for n = 14 to 24. Version 1.2.0 replaces the 608 points for n = 24 with a new set of **616 points**. The ten other sets are unchanged. An AI model, Claude, found the sets with some help from another one, Codex, and wrote most of this page. The exact maxima remain open in this work.
 
 | n | Baseline | Surface method | Symmetry search | File |
 | --: | --: | --: | --: | :-- |
@@ -43,7 +45,7 @@ The first program tries every group of three points and takes about a minute. Th
 
 ## How the search works
 
-For these cubes the symmetry search starts with symmetric sets. The points then come in groups, where each point is a rotation or mirror image of the others, so there are a few hundred groups to choose from instead of thousands of single points. For n = 14 to 17 Claude used the 12 symmetries you get by swapping the axes and reflecting in the centre, the same ones Shankar used. For n = 18 and up the 24 symmetries of a regular tetrahedron worked better.
+For these cubes the symmetry search only looks at symmetric sets, apart from the clean-up at the end. The points then come in groups, where each point is a rotation or mirror image of the others, so there are a few hundred groups to choose from instead of thousands of single points. For n = 14 to 17 Claude used the 12 symmetries you get by swapping the axes and reflecting in the centre, the same ones Shankar used. For n = 18 and up the 24 symmetries of a regular tetrahedron worked better.
 
 The program starts with nothing and turns groups on and off at random. Three points on a line are allowed along the way, but each case counts against the set, and the program gets stricter and stricter until the set settles. This is called simulated annealing. At the end it removes what is still wrong and adds any free points.
 
@@ -68,4 +70,4 @@ I can't judge the mathematics myself. That is why the check programs are here. A
 
 You can use everything on this page freely under the [MIT license](LICENSE).
 
-Knut-Martin Rasmussen, 22 December 2026
+Knut-Martin Rasmussen, 22 December 2026. Corrected 23 December 2026.

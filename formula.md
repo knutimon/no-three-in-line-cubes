@@ -49,7 +49,7 @@ This gives 680 points in the cube. There are 104 lines with three of them and 14
 
 It helps that the equation has no x², y² or z². The end of the next section shows that no line has more than two solutions modulo 19, and that a line along one of the axes has at most one. The cube is less than twice as wide as 19, so on a line along an axis the solution can come back only once, and the line gets two points at most. If one of the coordinates changes by 2 or more from each grid point to the next, there are at most 12 grid points on the line. That is fewer than 19, so nothing comes back, and two points is the most here as well. This leaves the diagonals, where two or three coordinates change by 1 each time, and only those with more than 19 grid points.
 
-Claude also tried every other surface without x², y² and z² for the primes 17 and 19, except the ones with whole lines on them, and let a program take out and add points. None of them ended up with more than 616 points for n = 24. For n = 22 the most was 518 and for n = 23 it was 565, so there the sets on the front page are still better. The program may have missed the best choice of points, so this doesn't prove that there is nothing more to find.
+Claude also went through all the other surfaces without x², y² and z² for the primes 17 and 19, leaving out the ones with whole lines on them. A program took points out of each surface until no line had more than two. The work was split into parts, and only the surfaces with the most points left in each part went on to the next step, where the program swapped points and added new ones. None of them ended up with more than 616 points for n = 24. For n = 23 the most was 565. For n = 22 it was 518, until a later check found [520](corrections/README.md) on a surface that the program had passed over. The sets on the front page are still better for both of these sizes. The program is not included here, and it may have missed the best choice of points, so this doesn't prove that there is nothing more to find.
 
 ## Why no three are on a line
 
@@ -112,7 +112,7 @@ The other numbers in the Surface method and Symmetry search columns on [the fron
 | 23 | 537 | `./quadric 23 23 1 200541 out.txt` |
 | 24 | 596 | `./search 24 tetra 8000 1 3 out.txt` |
 
-We computed the baselines for n = 20, 21 and 22 by taking a contiguous, axis-aligned block of each size in the grid of side 23 and maximizing the count over the choices below. That set has the points with z ≡ x² − dy² (mod 23), where d is not a square, and d = 7 attains all three maxima. For example, lower corners (2, 2, 3), (1, 0, 2) and (0, 1, 1) give 372, 424 and 484, respectively. The following check includes every nonsquare d and every block that fits inside the grid.
+We computed the baselines for n = 20, 21 and 22 by taking a contiguous, axis-aligned block of each size in the grid of side 23 and maximizing the count over the choices below. The known set for 23 has the points with z ≡ x² − dy² (mod 23), where d is not a square, and d = 7 attains all three maxima. For example, lower corners (2, 2, 3), (1, 0, 2) and (0, 1, 1) give 372, 424 and 484, respectively. For n = 24 the baseline is the whole set for 23, which has 529 points. The following check includes every nonsquare d and every block that fits inside the grid.
 
 ```sh
 python3 -c "

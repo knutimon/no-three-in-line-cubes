@@ -7,7 +7,7 @@ Let a(n) be the maximum number of points in {0,…,n−1}³ with no three on a E
 - a(p−1) ≥ p²−3,
 - a(p−2) ≥ p²−p−6.
 
-These are direct constructions. At p = 23 the counts are 526 and 500. The two files for sides 22 and 21 contain larger sets. The first construction below can differ from the particular symmetric base in [the 532-point construction](formula.md).
+These are direct constructions. At p = 23 the counts are 526 and 500. The two files for sides 22 and 21 contain larger sets. The 532 points for side 22 started from [a different set of 526 points](formula.md). That one has room for four more points. The sets of 526 points that the first construction below gives have room for none.
 
 The starting idea for the first bound is the graph of an anisotropic quadratic form, as in [Kudriashov, Proposition 3.1](https://arxiv.org/abs/2609.25133). The argument below chooses coordinates so that very few points fall in the layers we discard. For background on elliptic quadrics and tangent planes see [M. Brown, (Hyper)ovals and ovoids in projective spaces, Section 3](https://cage.ugent.be/~fdc/intensivecourse2/brown_2.pdf#page=20). No assertion of historical priority is intended.
 
