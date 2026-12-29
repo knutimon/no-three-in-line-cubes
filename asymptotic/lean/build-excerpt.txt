@@ -1,0 +1,21 @@
+info: CubeBound.lean:59:0: def Cube.xyz : Cube.Pt ℕ → ℝ × ℝ × ℝ :=
+fun P => (↑P.x, ↑P.y, ↑P.z)
+info: CubeBound.lean:60:0: def Cube.Good : ℕ → Finset (Cube.Pt ℕ) → Prop :=
+fun n S =>
+  (∀ A ∈ S, A.x < n ∧ A.y < n ∧ A.z < n) ∧
+    ∀ A ∈ S, ∀ B ∈ S, ∀ C ∈ S, A ≠ B → A ≠ C → B ≠ C → ¬Collinear ℝ {Cube.xyz A, Cube.xyz B, Cube.xyz C}
+info: CubeBound.lean:61:0: def Cube.maxPoints : ℕ → ℕ :=
+fun n => (Cube.eligible n).sup Finset.card
+info: CubeBound.lean:62:0: Cube.eligible_iff {n : ℕ} {S : Finset (Cube.Pt ℕ)} : S ∈ Cube.eligible n ↔ Cube.Good n S
+info: CubeBound.lean:63:0: Cube.attained (n : ℕ) : ∃ S, Cube.Good n S ∧ Cube.maxPoints n = S.card
+info: CubeBound.lean:64:0: Cube.cube_eventual (ε : ℝ) (hε : 0 < ε) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, ∃ S, Cube.Good n S ∧ (23983 / 22308 - ε) * ↑n ^ 2 ≤ ↑S.card
+info: CubeBound.lean:65:0: Cube.cube_bound : 23983 / 22308 ≤ Filter.liminf (fun n => ↑(Cube.maxPoints n) / ↑n ^ 2) Filter.atTop
+info: CubeBound.lean:66:0: Cube.above_goal : 43 / 40 < Filter.liminf (fun n => ↑(Cube.maxPoints n) / ↑n ^ 2) Filter.atTop
+info: CubeBound.lean:67:0: 'Cube.volume_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CubeBound.lean:68:0: 'Cube.patch_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CubeBound.lean:69:0: 'Cube.improved_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CubeBound.lean:70:0: 'Cube.cube_eventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CubeBound.lean:71:0: 'Cube.cube_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CubeBound.lean:72:0: 'Cube.above_goal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (7722 jobs).

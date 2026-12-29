@@ -1,0 +1,138 @@
+import Normal
+
+/-! Combine the local change on the two types of graphs with the two
+extra boxes. The reduction from triples to pairs of copies and the
+injective count follow 00sodj's CubeDensity.lean §§6 and 12. -/
+
+namespace Cube
+open Finset
+
+structure OrbitRule (p r : ℕ) [Fact p.Prime] where
+  pick : Pt (ZMod p) → Finset (Pt Bool)
+  count : ∀ P, (mask r P).special = true →
+    (pick P).card = (mask r P).kind.size + (mask r P).hot.toNat
+  inside : ∀ P, (mask r P).special = true → ∀ {u}, u ∈ pick P →
+    Inside (p+2*r+1) (point r P u)
+  safe : ∀ {P T : Pt (ZMod p)} {u v w : Pt Bool} {k : ZMod p},
+    (2 : ZMod p) ≠ 0 → 11*r ≤ p → ¬IsSquare k → Q P = k → Q T = k →
+    (mask r P).special = true → u ∈ pick P → v ∈ pick P →
+    ((mask r T).special = true → w ∈ pick T) →
+    Col (ip r P u) (ip r P v) (ip r T w) →
+    ip r P u ≠ ip r P v → ip r P u ≠ ip r T w → ip r P v ≠ ip r T w → False
+
+variable {p r : ℕ} [Fact p.Prime] (F : OrbitRule p r)
+variable {P T : Pt (ZMod p)} {u v w : Pt Bool}
+
+def keep (P : Pt (ZMod p)) : Finset (Pt Bool) :=
+  if emptyHere r P then ∅ else if (mask r P).special then F.pick P else normalBits r P
+
+theorem keep_mem (hu : u ∈ keep F P) :
+    emptyHere r P = false ∧ ((mask r P).special = true → u ∈ F.pick P) ∧
+    ((mask r P).special = false → u ∈ normalBits r P) := by
+  unfold keep at hu
+  split at hu
+  · simp at hu
+  next h =>
+    split at hu
+    next hs => simp [h, hs, hu]
+    next hs => simp [h, hs, hu]
+
+theorem keep_size (hr : 11*r ≤ p) (P : Pt (ZMod p)) :
+    (keep F P).card + (decide (P ∈ quarter p r)).toNat =
+    (mask r P).kind.size + (mask r P).hot.toNat + (bonusBit r P).toNat := by
+  by_cases hq : P ∈ quarter p r
+  · have e : emptyHere r P = true := by simp [emptyHere, hq]
+    rw [keep, ite_eq_left e, decide_eq_true hq, bonusBit, (quarterFacts r hr hq).1]
+    rfl
+  rw [decide_eq_false_iff_not.mpr hq]
+  have eq : emptyHere r P = (mask r P).drop := by simp [emptyHere, hq]
+  rw [keep, eq]
+  by_cases hd : (mask r P).drop = true
+  · have hz := (maskFacts (mask r P)).2.2.2.2.1 hd
+    have hz' := normalBits_card r P
+    rw [empty_normalBits r P (by simp [Mask.kind, hd]), card_empty] at hz'
+    rw [ite_eq_left hd, card_empty, hz.2]
+    simp only [Bool.toNat_false]
+    omega
+  rw [ite_eq_right hd]
+  by_cases hs : (mask r P).special = true
+  · have he : bonusBit r P = false := by
+      obtain ⟨a,b⟩ := specialNotBonus r hr hs
+      by_cases h₁ : (mask r P).xok = true <;> by_cases h₂ : (mask r P).yok = true <;>
+        simp [bonusBit, *]
+    rw [ite_eq_left hs, F.count P hs, he]
+  · have hz : (mask r P).hot = false := by
+      apply Bool.eq_false_iff.mpr
+      exact fun h => hs ((maskFacts _).2.2.2.1 h)
+    rw [ite_eq_right hs, normalBits_card, hz]
+    simp
+
+theorem keep_inside (hu : u ∈ keep F P) : Inside (p+2*r+1) (point r P u) := by
+  rcases keep_mem F hu with ⟨_, a,b⟩
+  cases e : (mask r P).special
+  · exact normalBits_inside r (b e)
+  · exact F.inside P e (a e)
+
+theorem keep_repeat {k : ZMod p} (ht : (2 : ZMod p) ≠ 0) (hr : 11*r ≤ p)
+    (hk : ¬IsSquare k) (ha : Q P = k) (hc : Q T = k)
+    (hu : u ∈ keep F P) (hv : v ∈ keep F P) (hw : w ∈ keep F T)
+    (h : Col (ip r P u) (ip r P v) (ip r T w))
+    (hab : ip r P u ≠ ip r P v) (hac : ip r P u ≠ ip r T w)
+    (hbc : ip r P v ≠ ip r T w) : False := by
+  obtain ⟨_, a,b⟩ := keep_mem F hu
+  obtain ⟨_, c,d⟩ := keep_mem F hv
+  obtain ⟨e, f,g⟩ := keep_mem F hw
+  cases hs : (mask r P).special
+  · have hp := (Fact.out : p.Prime).pos
+    exact normalBits_repeat r ht (by omega) hk ha hc hs (b hs) (d hs) g e h hab hac hbc
+  · exact F.safe ht hr hk ha hc hs (a hs) (c hs) f h hab hac hbc
+
+variable (k : ZMod p)
+
+def selected : Finset (Pt ℕ) :=
+  ((surface k).sigma (keep F)).image (fun a => point r a.1 a.2)
+
+theorem selected_card (hr : 11*r ≤ p) :
+    (selected F k).card + (surface k ∩ quarter p r).card =
+    (design r k).card + (surface k ∩ hotSet p r).card +
+    ∑ P ∈ surface k, (bonusBit r P).toNat := by
+  have hi : Function.Injective (fun a : (Σ _ : Pt (ZMod p), Pt Bool) => point r a.1 a.2) := by
+    rintro ⟨P,u⟩ ⟨T,w⟩ e
+    obtain ⟨rfl,rfl⟩ := point_inj r e
+    rfl
+  rw [selected, card_image_of_injective _ hi, card_sigma, design_card]
+  have H := sum_congr (s₁:= surface k) rfl (fun P _ => keep_size F hr P)
+  rw [sum_add_distrib, sum_add_distrib, sum_add_distrib,
+    sum_bool (surface k) (fun P => decide (P ∈ quarter p r)),
+    sum_bool (surface k) (fun P => (mask r P).hot)] at H
+  have e₁ : ((surface k).filter fun P => decide (P ∈ quarter p r) = true) =
+      surface k ∩ quarter p r := by ext; simp
+  have e₂ : ((surface k).filter fun P => (mask r P).hot = true) =
+      surface k ∩ hotSet p r := by ext; simp [hotSet]
+  rw [e₁, e₂] at H
+  exact H
+
+theorem unpack_selected {A : Pt ℕ} (hA : A ∈ selected F k) :
+    ∃ P u, Q P = k ∧ u ∈ keep F P ∧ point r P u = A := by
+-- @source 786 789
+theorem selected_valid (ht : (2 : ZMod p) ≠ 0) (hr : 11*r ≤ p)
+    (hk : ¬IsSquare k) : Good (p+2*r+1) (selected F k) := by
+  apply good_of_check
+  · intro A hA
+    obtain ⟨P,u,_,hu,rfl⟩ := unpack_selected F k hA
+    exact keep_inside F hu
+  intro A hA B hB C hC hab hac hbc h
+  obtain ⟨P,u,ha,hu,rfl⟩ := unpack_selected F k hA
+  obtain ⟨T,v,hb,hv,rfl⟩ := unpack_selected F k hB
+  obtain ⟨U,w,hc,hw,rfl⟩ := unpack_selected F k hC
+-- @source 803 807
+    exact keep_repeat F ht hr hk ha hc hu hv hw h a b c
+  by_cases h₂ : P = U
+  · subst U
+    exact keep_repeat F ht hr hk ha hb hu hw hv h.swap b a c.symm
+  by_cases h₃ : T = U
+  · subst U
+    exact keep_repeat F ht hr hk hb ha hv hw hu h.cycle c a.symm b.symm
+  exact field_cap ht hk ha hb hc h₁ h₂ h₃ (col_mod r h)
+
+end Cube

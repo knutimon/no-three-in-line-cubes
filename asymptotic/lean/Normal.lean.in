@@ -1,0 +1,32 @@
+import Bonus
+/- Positive and negative diagonal arguments adapted from 00sodj,
+CubeDensity.lean, §§11–12. The target of a negative pair may also
+be in a deleted quarter box. The source is outside the special graphs. -/
+namespace Cube
+open Finset Kind
+-- @source 1336 1459
+
+-- @source 1467 1467
+-- @source 1516 1517
+    (hs : (mask r P).special = false)
+    (hu : u ∈ normalBits r P) (hv : v ∈ normalBits r P) (hw : (mask r T).special = false → w ∈ normalBits r T)
+    (hw' : emptyHere r T = false)
+-- @source 1519 1538
+      have hn : (mask r (R₁ P)).special = false := by
+        rw [mask_R₁, (maskFacts _).1, hs]
+      exact blockPos₁ r P he f hu (hw hn) b.symm
+-- @source 1540 1542
+      have hn : (mask r (R₂ P)).special = false := by
+        rw [mask_R₂ r hr, (maskFacts _).2.1, hs]
+      exact blockPos₂ r hr P he f hu (hw hn) b.symm
+-- @source 1544 1546
+      have hn : (mask r (R₃ P)).special = false := by
+        rw [mask_R₃ r hr, (maskFacts _).2.2.1, hs]
+      exact blockPos₃ r hr P he f hu (hw hn) b.symm
+-- @source 1548 1550
+    rw [hdrop] at hw'
+    contradiction
+-- @source 1553 1555
+    rw [hdrop] at hw'
+    contradiction
+-- @source 1606 1607

@@ -1,0 +1,55 @@
+import CubeDensity
+
+/-!
+The asymptotic argument for the improved finite count.
+
+Adapted from 00sodj, CubeDensity.lean, sections 19–21, commit f182762.
+The finite construction uses Umit Kaan Usta's surface. The new choice is
+r = ⌊p / 11⌋. The base supplies 181/121 times p², the extra copies
+91/15972 times p², up to the errors estimated below. Shrinking to a
+prime near 11(n−1)/13 changes the sum 23983/15972 to 23983/22308.
+-/
+
+namespace Cube
+
+open Filter
+
+/-- Finite estimate to be supplied by the geometric construction.
+The factor 182 consists of 80 from the earlier extra copies and
+3 · (32 + 2) from the chains and the pair of boxes. -/
+def Improved : Prop :=
+  ∀ {p r s h H : ℕ} [Fact p.Prime] (k : ZMod p),
+    (2 : ZMod p) ≠ 0 → ¬IsSquare k → p % 2 = 1 → 11*r ≤ p →
+    2*s+4*h ≤ r → 0 < h → p^2 ≤ h^3 → 5*H^2 ≤ p →
+    ∃ S : Finset (Pt ℕ), Good (p+2*r+1) S ∧
+      182*H*s^3 + 3*H*p*(design r k).card ≤
+        3*H*p*S.card + 96*H*s^2 + 40*p^3
+-- @source 2225 2256
+  linarith only [a,b,c,he,hL, show 0 ≤ p^3 by positivity]
+
+private theorem improved_denser_prime (e : Improved) (p H : ℕ) (hp : p.Prime) (h₀ : 200 ≤ H)
+-- @source 2260 2294
+  obtain ⟨S, good, ex⟩ := e (r:=r) (s:=s) (h:=h) (H:=H) k ht hk (hp.eq_two_or_odd.resolve_left (by omega))
+    rr hs (Nat.succ_pos (p/H)) hw hm
+-- @source 2296 2305
+    improved_cube_algebra (h:=(h:ℝ)) (s:=(s:ℝ)) hp0 hH0 (by exact_mod_cast hh) hHp' hl (by positivity)
+-- @source 2307 2307
+  refine ⟨S, good, ?_⟩
+-- @source 2310 2311
+-- @source 2320 2336
+/-- Every sufficiently large cube admits the claimed density up to ε. -/
+theorem improved_eventual_bound (e : Improved) (ε : ℝ) (hε : 0 < ε) :
+-- @source 2338 2367
+  have h₄ : 13*p+11 ≤ 11*n := by
+    have h' : 13*(p : ℝ) + 11 ≤ 11*n := by linarith only [h₂]
+-- @source 2370 2378
+-- @source 2467 2467
+theorem improved_limit (e : Improved) :
+-- @source 2469 2483
+/-- The exact rational constant exceeds the requested 1.075 threshold. -/
+theorem improved_threshold : (43 : ℝ)/40 < 23983/22308 := by norm_num
+
+-- @source 2484 2485
+#check Cube.improved_limit
+#print axioms Cube.improved_limit
+#print axioms Cube.improved_threshold

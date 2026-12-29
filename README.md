@@ -1,5 +1,21 @@
 # No three in line in large cubes
 
+## A lower bound for all sufficiently large cubes
+
+[**Read the research note**](asymptotic/README.md) · [Proof](asymptotic/PROOF.md) · [Lean verification](asymptotic/lean/README.md) · [Contributions and AI disclosure](asymptotic/README.md#contributions-and-ai-disclosure)
+
+Let $a(n)$ be the largest number of points in an $n \times n \times n$ integer cube with no three on a straight line. The note proves
+
+$$
+\liminf_{n\to\infty}\frac{a(n)}{n^2}\ge\frac{23983}{22308}=1.075085171\ldots
+$$
+
+The construction builds on [Umit Kaan Usta’s surface](https://github.com/umitkaanusta/no-three-in-cube/blob/b4c494acd79c509dd2a609fa3306aeddcf0b7a1f/learnings/latin/main.tex) and [00sodj’s proof of 103/96](https://github.com/00sodj/no-three-in-line-3d-lean/tree/f182762ef1ba942775bd124080d81f0613e5e878/CubeDensity). Knut-Martin Rasmussen directed the project. OpenAI Codex developed the construction and proofs. The note details the roles of Claude and Google Antigravity as well. The theorem has been checked in Lean. No human peer review is claimed.
+
+## Finite point sets for sides 14 to 24
+
+The research note above is separate from the v1.2.0 dataset below.
+
 **[Read the illustrated data note (PDF, 6 pages)](No-three-in-line-cubes-v1.2.0.pdf)** · [Download coordinates and code (ZIP)](https://github.com/knutimon/no-three-in-line-cubes/releases/download/v1.2.0/no-three-in-line-cubes-v1.2.0.zip)
 
 The PDF and the ZIP file are from 22 December 2026. [Corrections](corrections/README.md) made after that have their own page.

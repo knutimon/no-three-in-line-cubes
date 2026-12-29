@@ -1,0 +1,286 @@
+import Regions
+
+/-!
+Patches for the two exceptional graphs on {0,x,y,z}.
+The mask, reflections and basic geometric lemmas are from 00sodj's CubeDensity.
+A positive diagonal can meet the other residue only if the *integer*
+differences agree. In these two graphs that condition rules out every
+potential second residue, even when its fixed bit agrees.
+-/
+
+namespace Cube
+open Finset
+
+/-- The four rows of the construction, written out for the three possible
+axis labels. The isolated leaf has no lifts. -/
+private def patchBits (s : Mask) (t : Bool) : Finset (Pt Bool) :=
+  match s with
+  -- Active coordinates and short differences: 3 2
+  | ⟨true, true, true, true, true, false⟩ =>
+      {⟨false, false, false⟩, ⟨true, false, false⟩, ⟨true, false, true⟩, ⟨true, true, true⟩}
+  | ⟨true, true, true, true, false, true⟩ =>
+      {⟨false, false, false⟩, ⟨true, false, false⟩, ⟨true, true, false⟩, ⟨true, true, true⟩}
+  | ⟨true, true, true, false, true, true⟩ =>
+      {⟨false, false, false⟩, ⟨false, true, false⟩, ⟨true, true, false⟩, ⟨true, true, true⟩}
+  -- Active coordinates and short differences: 2 3
+  | ⟨true, true, false, true, true, true⟩ =>
+      if t then {⟨false, true, false⟩, ⟨true, true, false⟩}
+      else {⟨false, false, false⟩, ⟨false, true, false⟩}
+  | ⟨true, false, true, true, true, true⟩ =>
+      if t then {⟨false, false, true⟩, ⟨true, false, true⟩}
+      else {⟨false, false, false⟩, ⟨false, false, true⟩}
+  | ⟨false, true, true, true, true, true⟩ =>
+      if t then {⟨false, false, true⟩, ⟨false, true, true⟩}
+      else {⟨false, false, false⟩, ⟨false, false, true⟩}
+  -- Active coordinates and short differences: 3 1
+  | ⟨true, true, true, true, false, false⟩ =>
+      if t then {⟨false, false, false⟩, ⟨true, false, false⟩, ⟨true, true, false⟩, ⟨true, true, true⟩}
+      else {⟨true, true, true⟩, ⟨false, true, true⟩, ⟨false, false, true⟩, ⟨false, false, false⟩}
+  | ⟨true, true, true, false, true, false⟩ =>
+      if t then {⟨false, false, false⟩, ⟨false, true, false⟩, ⟨true, true, false⟩, ⟨true, true, true⟩}
+      else {⟨true, true, true⟩, ⟨true, false, true⟩, ⟨false, false, true⟩, ⟨false, false, false⟩}
+  | ⟨true, true, true, false, false, true⟩ =>
+      if t then {⟨false, false, false⟩, ⟨false, false, true⟩, ⟨true, false, true⟩, ⟨true, true, true⟩}
+      else {⟨true, true, true⟩, ⟨true, true, false⟩, ⟨false, true, false⟩, ⟨false, false, false⟩}
+  -- Active coordinates and short differences: 2 2
+  | ⟨true, true, false, true, false, true⟩ =>
+      if t then {⟨false, false, false⟩, ⟨true, false, false⟩, ⟨true, true, false⟩}
+      else {⟨false, false, false⟩, ⟨false, true, false⟩, ⟨true, true, false⟩}
+  | ⟨true, true, false, false, true, true⟩ =>
+      if t then {⟨false, false, false⟩, ⟨false, true, false⟩, ⟨true, true, false⟩}
+      else {⟨false, false, false⟩, ⟨true, false, false⟩, ⟨true, true, false⟩}
+  | ⟨true, false, true, true, true, false⟩ =>
+      if t then {⟨false, false, false⟩, ⟨true, false, false⟩, ⟨true, false, true⟩}
+      else {⟨false, false, false⟩, ⟨false, false, true⟩, ⟨true, false, true⟩}
+  | ⟨true, false, true, false, true, true⟩ =>
+      if t then {⟨false, false, false⟩, ⟨false, false, true⟩, ⟨true, false, true⟩}
+      else {⟨false, false, false⟩, ⟨true, false, false⟩, ⟨true, false, true⟩}
+  | ⟨false, true, true, true, true, false⟩ =>
+      if t then {⟨false, false, false⟩, ⟨false, true, false⟩, ⟨false, true, true⟩}
+      else {⟨false, false, false⟩, ⟨false, false, true⟩, ⟨false, true, true⟩}
+  | ⟨false, true, true, true, false, true⟩ =>
+      if t then {⟨false, false, false⟩, ⟨false, false, true⟩, ⟨false, true, true⟩}
+      else {⟨false, false, false⟩, ⟨false, true, false⟩, ⟨false, true, true⟩}
+  | _ => ∅
+
+set_option maxHeartbeats 4000000 in
+private theorem patchSize (s : Mask) (t : Bool) :
+    s.special = true → (patchBits s t).card = s.kind.size + s.hot.toNat ∧
+    ∀ v ∈ patchBits s t, legal s v := by
+  rcases s with ⟨a,b,c,d,e,f⟩
+  cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> cases f <;>
+    cases t <;> decide +kernel
+
+variable {p : ℕ} [Fact p.Prime] (r : ℕ)
+
+/-- In the other residue use the upper half of the base interval as the
+negative side. For inactive coordinates of distance at most 2r from zero
+this is the sign of the centered representative. -/
+private def upperSide (x : ZMod p) : Bool := decide (p < 2 * base r x)
+
+/-- At the centre of a triangle with a leaf we orient the chain from the
+sign of the inactive coordinate at the other end of its second diagonal.
+If i labels the leaf and k is the last remaining axis, that coordinate
+is Pₖ − Pᵢ. At a two-coordinate residue use its own inactive axis. -/
+private def orientation (s : Mask) (P : Pt (ZMod p)) : Bool :=
+  if !s.a then !(upperSide r P.x)
+  else if !s.b then !(upperSide r P.y)
+  else if !s.c then !(upperSide r P.z)
+  else if s.d then upperSide r (P.z - P.x)
+  else if s.e then upperSide r (P.z - P.y)
+  else upperSide r (P.y - P.z)
+
+def patch (P : Pt (ZMod p)) : Finset (Pt Bool) :=
+  patchBits (mask r P) (orientation r (mask r P) P)
+
+theorem patch_card (P : Pt (ZMod p)) (hs : (mask r P).special = true) :
+    (patch r P).card = (mask r P).kind.size + (mask r P).hot.toNat :=
+  (patchSize _ (orientation r (mask r P) P) hs).1
+
+theorem patch_inside (P : Pt (ZMod p)) (hs : (mask r P).special = true)
+    {u : Pt Bool} (hu : u ∈ patch r P) :
+    Inside (p+2*r+1) (point r P u) := by
+  have h := (patchSize _ (orientation r (mask r P) P) hs).2 u hu
+  exact ⟨coord_lt r h.1, coord_lt r h.2.1, coord_lt r h.2.2⟩
+
+/-- In the two varying coordinates of a face diagonal the first two bits
+of this test record that the source is small. The target has just one
+inactive coordinate. Its bit is zero. The other bit equals the
+orientation of the target, precisely the forbidden value. -/
+private def blocked (a b c d i j t : Bool) : Prop :=
+  a = true ∧ b = true ∧
+    ((c = false ∧ d = true ∧ i = false ∧ j = t) ∨
+     (d = false ∧ c = true ∧ j = false ∧ i = t))
+
+private instance (a b c d i j t : Bool) : Decidable (blocked a b c d i j t) := by
+  unfold blocked; infer_instance
+
+private def linkedY (s : Mask) (t q : Bool) : Prop :=
+  s = ⟨true,true,true,false,false,true⟩ → t ≠ q
+
+private def linkedZ (s : Mask) (t q : Bool) : Prop :=
+  (s = ⟨true,true,true,true,false,false⟩ ∨ s = ⟨true,true,true,false,true,false⟩) → t ≠ q
+
+private instance (s : Mask) (t q : Bool) : Decidable (linkedY s t q) := by
+  unfold linkedY; infer_instance
+private instance (s : Mask) (t q : Bool) : Decidable (linkedZ s t q) := by
+  unfold linkedZ; infer_instance
+
+/-- Along a face diagonal with fixed bit i the only possible other
+residue is the reflection. Here q runs over its two possible orientations. -/
+private def guards (s : Mask) (t : Bool) (u v : Pt Bool) : Prop :=
+  (u.y = v.y ∧ u.z = v.z) ∨
+  (u.x = v.x ∧ u.z = v.z) ∨
+  (u.x = v.x ∧ u.y = v.y) ∨
+  (u.x = u.y ∧ u.x = u.z ∧ v.x = v.y ∧ v.x = v.z) ∨
+  (u.x = v.x ∧ u.y = u.z ∧ v.y = v.z ∧ s.r₁.special = true ∧
+    ∀ q : Bool, ∀ w ∈ patchBits s.r₁ q, w.x = u.x →
+      s.r₁.a = true ∧ blocked s.b s.c s.r₁.b s.r₁.c w.y w.z q) ∨
+  (u.y = v.y ∧ u.x = u.z ∧ v.x = v.z ∧ s.r₂.special = true ∧
+    ∀ q : Bool, linkedY s t q → ∀ w ∈ patchBits s.r₂ q, w.y = u.y →
+      s.r₂.b = true ∧ blocked s.a s.c s.r₂.a s.r₂.c w.x w.z q) ∨
+  (u.z = v.z ∧ u.x = u.y ∧ v.x = v.y ∧ s.r₃.special = true ∧
+    ∀ q : Bool, linkedZ s t q → ∀ w ∈ patchBits s.r₃ q, w.z = u.z →
+      s.r₃.c = true ∧ blocked s.a s.b s.r₃.a s.r₃.b w.x w.y q)
+
+set_option synthInstance.maxSize 2048 in
+private instance (s : Mask) (t : Bool) (u v : Pt Bool) : Decidable (guards s t u v) := by
+  unfold guards; infer_instance
+
+set_option maxHeartbeats 10000000 in
+private theorem guardsAll (s : Mask) (t : Bool) :
+    s.special = true → ∀ u ∈ patchBits s t, ∀ v ∈ patchBits s t, guards s t u v := by
+  rcases s with ⟨a,b,c,d,e,f⟩
+  cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> cases f <;>
+    cases t <;> decide +kernel
+
+private theorem orientY (s : Mask) (P : Pt (ZMod p)) :
+    linkedY s (orientation r s P) (orientation r s.r₂ (R₂ P)) := by
+  intro h
+  subst s
+  simp [orientation, Mask.r₂, R₂]
+
+private theorem orientZ (s : Mask) (P : Pt (ZMod p)) :
+    linkedZ s (orientation r s P) (orientation r s.r₃ (R₃ P)) := by
+  intro h
+  rcases h with rfl|rfl <;> simp [orientation, Mask.r₃, R₃]
+
+
+/-- A collision keeps the integer differences along the two varying
+axes equal. At the first endpoint both coordinates have the same bit. -/
+private theorem across {a b c d : ZMod p} {i j k l : Bool}
+    (hij : i ≠ j)
+    (e : ((coord r a j : ℤ) - coord r a i) * ((coord r d l : ℤ) - coord r b i) =
+         ((coord r b j : ℤ) - coord r b i) * ((coord r c k : ℤ) - coord r a i)) :
+    (coord r c k : ℤ) - coord r a i = (coord r d l : ℤ) - coord r b i := by
+  have hn : (coord r a j : ℤ) - coord r a i ≠ 0 := by
+    intro h
+    exact hij (eq_coord r (sub_eq_zero.mp h)).2.symm
+  rw [← copy_delta r a b j i] at e
+  exact mul_left_cancel₀ hn e.symm
+
+/-- With the wrong bit the two target coordinates differ by more than
+2r. In fact the inactive coordinate would have to lie in the other
+half of the interval of base representatives. -/
+private theorem badLevel (hr : 11*r ≤ p)
+    {a b c d : ZMod p} {i t : Bool}
+    (ha : small r a = true) (hb : small r b = true) (hd : small r d = true)
+    (ht : t = !(upperSide r c))
+    (e : (coord r c false : ℤ) - coord r a i = (coord r d t : ℤ) - coord r b i) :
+    False := by
+  have hp := (Fact.out : p.Prime).pos
+  rw [small_iff] at ha hb hd
+  cases t <;> simp [upperSide] at ht <;> simp [coord] at e <;> omega
+
+private theorem blockedFalse (hr : 11*r ≤ p)
+    {a b c d : ZMod p} {i j k t : Bool}
+    (h : blocked (small r a) (small r b) (small r c) (small r d) j k t)
+    (hc : small r c = false → small r d = true → t = !(upperSide r c))
+    (hd : small r d = false → small r c = true → t = !(upperSide r d))
+    (e : (coord r c j : ℤ) - coord r a i = (coord r d k : ℤ) - coord r b i) :
+    False := by
+  rcases h with ⟨ha,hb,⟨h₁,h₂,rfl,rfl⟩|⟨h₁,h₂,rfl,rfl⟩⟩
+  · exact badLevel r hr ha hb h₂ (hc h₁ h₂) e
+  · exact badLevel r hr hb ha h₂ (hd h₁ h₂) e.symm
+
+variable {P T : Pt (ZMod p)} {u v w : Pt Bool}
+
+private theorem mainDiagonal {k : ZMod p}
+    (ht : (2 : ZMod p) ≠ 0) (hk : ¬IsSquare k) (ha : Q P = k) (hc : Q T = k)
+    (he : P ≠ T) (i : u.x = u.y) (j : u.x = u.z)
+    (l : v.x = v.y) (m : v.x = v.z)
+    (h : Col (ip r P u) (ip r P v) (ip r T w))
+    (hab : ip r P u ≠ ip r P v) : False := by
+  have huv : u.x ≠ v.x := by
+    intro e
+    exact hab (congrArg (ip r P)
+      (Pt.ext e (i.symm.trans (e.trans l)) (j.symm.trans (e.trans m))))
+  have hxy := h.1
+  have hxz := h.2.1
+  simp only [ip, Z, point, ← i, ← j, ← l, ← m] at hxy hxz
+  have d₁ := eq_delta r (across r huv hxy)
+  have d₂ := eq_delta r (across r huv hxz)
+  apply chord ht hk ha hc he
+  simp only [diff, Q, ← d₁, ← d₂]
+  ring
+
+
+theorem patch_repeat {k : ZMod p} (ht : (2 : ZMod p) ≠ 0) (hr : 11*r ≤ p)
+    (hk : ¬IsSquare k) (ha : Q P = k) (hc : Q T = k)
+    (hs : (mask r P).special = true)
+    (hu : u ∈ patch r P) (hv : v ∈ patch r P)
+    (hw : (mask r T).special = true → w ∈ patch r T)
+-- @source 727 732
+  have hr' : 2*r < p := by have := (Fact.out : p.Prime).pos; omega
+  have huv : u ≠ v := fun e => hab (congrArg (ip r P) e)
+  have hg := guardsAll (mask r P) (orientation r (mask r P) P) hs u hu v hv
+  rcases hg with ⟨i,j⟩|⟨i,j⟩|⟨i,j⟩|⟨i,j,l,m⟩|⟨i,j,l,hs',g⟩|⟨i,j,l,hs',g⟩|⟨i,j,l,hs',g⟩
+-- @source 736 744
+  · exact mainDiagonal r ht hk ha hc he i j l m h hab
+  · obtain ⟨a,b,c⟩ := diagonal_x r h hab i j l
+    have hT := other₁ ht ha hc he a c
+    subst T
+    specialize hw (by rw [mask_R₁]; exact hs')
+    unfold patch at hw
+    rw [mask_R₁] at hw
+    obtain ⟨hf, hg⟩ := g _ w hw b
+    rw [← mask_R₁] at hf hg
+    have hn : u.y ≠ v.y := fun e => huv (Pt.ext i e (j.symm.trans (e.trans l)))
+    have hm := h.2.2
+    simp only [ip, Z, point, ← j, ← l] at hm
+    have e := across r hn hm
+    simp only [mask] at hf
+    refine blockedFalse r hr hg ?_ ?_ e <;> intro h₁ h₂ <;>
+      simp [orientation, mask, hf, h₁, h₂]
+  · obtain ⟨a,b,c⟩ := diagonal_y r h hab i j l
+    have hT := other₂ ht ha hc he a c
+    subst T
+    specialize hw (by rw [mask_R₂ r hr']; exact hs')
+    unfold patch at hw
+    rw [mask_R₂ r hr'] at hw
+    obtain ⟨hf, hg⟩ := g _ (orientY r (mask r P) P) w hw b
+    rw [← mask_R₂ r hr'] at hf hg
+    have hn : u.x ≠ v.x := fun e => huv (Pt.ext e i (j.symm.trans (e.trans l)))
+    have hm := h.2.1
+    simp only [ip, Z, point, ← j, ← l] at hm
+    have e := across r hn hm
+    simp only [mask] at hf
+    refine blockedFalse r hr hg ?_ ?_ e <;> intro h₁ h₂ <;>
+      simp [orientation, mask, hf, h₁, h₂]
+  · obtain ⟨a,b,c⟩ := diagonal_z r h hab i j l
+    have hT := other₃ ht ha hc he a c
+    subst T
+    specialize hw (by rw [mask_R₃ r hr']; exact hs')
+    unfold patch at hw
+    rw [mask_R₃ r hr'] at hw
+    obtain ⟨hf, hg⟩ := g _ (orientZ r (mask r P) P) w hw b
+    rw [← mask_R₃ r hr'] at hf hg
+    have hn : u.x ≠ v.x := fun e => huv (Pt.ext e (j.symm.trans (e.trans l)) i)
+    have hm := h.1
+    simp only [ip, Z, point, ← j, ← l] at hm
+    have e := across r hn hm
+    simp only [mask] at hf
+    refine blockedFalse r hr hg ?_ ?_ e <;> intro h₁ h₂ <;>
+      simp [orientation, mask, hf, h₁, h₂]
+
+end Cube
