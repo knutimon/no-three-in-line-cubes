@@ -7,7 +7,7 @@ Project direction and publication by Knut-Martin Rasmussen. AI systems developed
 
 ## Result
 
-Let $a(n)$ be the largest size of a subset of $\{0,\ldots,n-1\}^3$ containing no three distinct points on a straight line in real space. Lines in every direction count, including triples with unequal spacing. Then
+Let $a(n)$ be the largest size of a subset of $\lbrace 0,\ldots,n-1\rbrace^3$ containing no three distinct points on a straight line in real space. Lines in every direction count, including triples with unequal spacing. Then
 
 $$
 \liminf_{n\to\infty}\frac{a(n)}{n^2}\ \ge\ \frac{23983}{22308}
@@ -15,7 +15,7 @@ $$
 =1.075085171\ldots
 $$
 
-In particular, **every sufficiently large integer cube** admits at least $1.075\,n^2$ points. The proof leaves open the optimal constant, whether the ratio converges, and the exact maxima for large finite sides.
+In particular, **every sufficiently large integer cube** admits at least $1.075\cdot n^2$ points. The proof leaves open the optimal constant, whether the ratio converges, and the exact maxima for large finite sides.
 
 ## How the construction gains points
 

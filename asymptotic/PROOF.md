@@ -2,7 +2,7 @@
 
 [Contributions, AI disclosure and prior work](README.md#contributions-and-ai-disclosure) · [Lean statement](lean/CubeBound.lean) · [Numerical checks](checks/README.md)
 
-**Theorem.** Let $a(n)$ be the maximum size of a subset of $\{0,\ldots,n-1\}^3$ with no three distinct points on a common line in $\mathbb R^3$. The restriction applies to every direction and to unequal as well as equal spacings. Then
+**Theorem.** Let $a(n)$ be the maximum size of a subset of $\lbrace 0,\ldots,n-1\rbrace^3$ with no three distinct points on a common line in $\mathbb R^3$. The restriction applies to every direction and to unequal as well as equal spacings. Then
 
 $$
 \liminf_{n\to\infty}\frac{a(n)}{n^2}
@@ -21,7 +21,7 @@ Let $p$ be a sufficiently large odd prime, let $r=\lfloor p/11\rfloor$, and choo
 $$
 \begin{aligned}
 Q(x,y,z)&=z^2-(2x-z)(2y-z)=2xz+2yz-4xy,\\
-S&=\{P=(x,y,z)\in\mathbb F_p^3: Q(P)=K\}.
+S&=\lbrace P=(x,y,z)\in\mathbb F_p^3: Q(P)=K\rbrace.
 \end{aligned}
 $$
 
@@ -31,19 +31,19 @@ A line containing three distinct points of $S$ would lie entirely in $S$, since 
 
 ### Lifts
 
-Call a residue *small* if its centered representative lies in $[-r,r]$. All signs of residues below refer to centered representatives. Write $[v]_p$ for the representative in $\{0,\ldots,p-1\}$. For $P\in S$ we select a list of subsets $B$ of the coordinate labels $\{x,y,z\}$. Its lift for $B$ has coordinates
+Call a residue *small* if its centered representative lies in $[-r,r]$. All signs of residues below refer to centered representatives. Write $[v]_p$ for the representative in $\lbrace 0,\ldots,p-1\rbrace$. For $P\in S$ we select a list of subsets $B$ of the coordinate labels $\lbrace x,y,z\rbrace$. Its lift for $B$ has coordinates
 
 $$
-L(P,B)_i=[P_i+r]_p+p\,\mathbf 1_{i\in B}.
+L(P,B)_i=[P_i+r]_p+p\cdot\mathbf 1_{i\in B}.
 $$
 
-Only small coordinates may belong to $B$. We call membership in $B$ the bit of that coordinate, and write $i,ij,ijk$ for the corresponding subsets. All lifts lie in $\{0,\ldots,p+2r\}^3$. Reduction modulo $p$ recovers $P$ after subtracting the common shift, and then the three coordinates recover $B$.
+Only small coordinates may belong to $B$. We call membership in $B$ the bit of that coordinate, and write $i,ij,ijk$ for the corresponding subsets. All lifts lie in $\lbrace 0,\ldots,p+2r\rbrace^3$. Reduction modulo $p$ recovers $P$ after subtracting the common shift, and then the three coordinates recover $B$.
 
 ### Reduction to a pair of lifts
 
 Three collinear lifts of three distinct residues would reduce to three collinear points of $S$, by reducing the cross product of two differences modulo $p$. Three lifts of the same residue cannot be collinear either. A coordinate varying along the line would take three distinct values, whereas each coordinate has at most two possible values.
 
-It remains to consider two lifts of $P$ and a lift of $T\ne P$. The difference of the two lifts of $P$ is $pD$ with $D\in\{0,\pm1\}^3$ nonzero. Every integer point on their line differs from the first lift by an integer multiple of $D$, since some component of $D$ is $\pm1$. Thus $T=P+tD$ in the field for some nonzero $t$.
+It remains to consider two lifts of $P$ and a lift of $T\ne P$. The difference of the two lifts of $P$ is $pD$ with $D\in\lbrace 0,\pm1\rbrace^3$ nonzero. Every integer point on their line differs from the first lift by an integer multiple of $D$, since some component of $D$ is $\pm1$. Thus $T=P+tD$ in the field for some nonzero $t$.
 
 The lists below use only the following directions, up to overall sign.
 
@@ -85,7 +85,7 @@ Let $E$ denote these residues. For every remaining residue apply the following r
 
 * For $m=0$ take $\varnothing$. For $m=1$ take $\varnothing$ and the active singleton.
 * For $m=2$ let $i$ be inactive. Take $\varnothing,j$ and also take $jk$ if $R_i(P)\in E$.
-* For $m=3$ we have $u\ge1$ since two of the three small coordinates lie on the same side of zero. If $u=1$, choose the unique $i\in H$. Then $R_i(P)\in E$. If $u\ge2$, choose the first label $i$ whose value is close to both other coordinates, meaning that both differences are small. In this case $R_i(P)$ also has three active coordinates and makes the same choice of $i$. The choice is unique for $u=2$ and is $x$ for $u=3$. On the two remaining coordinates use $\varnothing,j,jk$. Set the common bit of $i$ to one if $P$ is lexicographically smaller than $R_i(P)$ using the representatives $[\,\cdot\,]_p$, and to zero otherwise.
+* For $m=3$ we have $u\ge1$ since two of the three small coordinates lie on the same side of zero. If $u=1$, choose the unique $i\in H$. Then $R_i(P)\in E$. If $u\ge2$, choose the first label $i$ whose value is close to both other coordinates, meaning that both differences are small. In this case $R_i(P)$ also has three active coordinates and makes the same choice of $i$. The choice is unique for $u=2$ and is $x$ for $u=3$. On the two remaining coordinates use $\varnothing,j,jk$. Set the common bit of $i$ to one if $P$ is lexicographically smaller than $R_i(P)$ using the representatives $[\cdot]_p$, and to zero otherwise.
 
 The only pairs in these lists changing two coordinates are positive diagonals. Whenever $R_i(P)\ne P$, they lead to a deleted residue or to a residue using the opposite fixed bit.
 
@@ -127,7 +127,7 @@ By applying $R_x$, the count of $u=3$ equals the count of points where $y,z,y-z$
 $$
 \begin{aligned}
 \sum g
-&\ge |S|+\sum m-\sum\binom m2+2\#\{P\in S:u=3\}\\
+&\ge |S|+\sum m-\sum\binom m2+2|\lbrace P\in S : u=3\rbrace|\\
 &\ge p^2+6rp-6r^2-O(p).
 \end{aligned}
 $$
@@ -200,7 +200,7 @@ Together with Section 1, this proves that the final set has no collinear triple 
 We give the distribution argument of 00sodj to justify the volume computations. Let $D$ be a fixed region in the unit cube bounded by finitely many planar faces. Represent points of $S$ in $[0,p-1]^3$ and divide by $p$. The number in $D$ is
 
 $$
-p^2\operatorname{vol}(D)+o(p^2).
+p^2\mathrm{vol}(D)+o(p^2).
 $$
 
 This remains true if each bounding plane is displaced by $O(1/p)$ after scaling. We can cut a region crossing a boundary of the cube into pieces. All estimates are uniform in the nonresidue $K$.
@@ -209,7 +209,7 @@ This remains true if each bounding plane is displaced by $O(1/p)$ after scaling.
 
 Two distinct translates of $S$ intersect in at most $p+1$ points. Translate one of them back to $S$ and subtract the two quadratic equations. The result is an affine plane equation with nonzero normal, since $Q$ is nondegenerate in the invertible coordinates $z,2x-z,2y-z$ over a field of odd characteristic. If the intersection contains $P$, there are $p+1$ directions in the plane through $P$, each giving at most one further point. At least one direction has zero directional derivative of $Q$ at $P$, since the space of directions in the plane is two-dimensional. That direction gives no further point, for the restriction of $Q-K$ has a double root at $P$ and cannot vanish on the whole line. This proves the bound including $P$.
 
-Put $h=\lceil p^{2/3}\rceil$, $W=\{0,\ldots,h-1\}^3$ and $M=h^3$. Let $N(P)$ count the points of $S$ in $P+W$ modulo $p$. Summing over all $p^3$ residues and separating equal and unequal shifts gives
+Put $h=\lceil p^{2/3}\rceil$, $W=\lbrace 0,\ldots,h-1\rbrace^3$ and $M=h^3$. Let $N(P)$ count the points of $S$ in $P+W$ modulo $p$. Summing over all $p^3$ residues and separating equal and unequal shifts gives
 
 $$
 \begin{aligned}
@@ -246,7 +246,7 @@ $$
 All coordinates are large and at least two differences are small, so each point $T$ of $S$ here belongs to $E$. At $N_x(T)$ the two changing coordinates are $r(w-2t)$ and $r(v+4t)$ modulo $p$. Only $x$ is inactive, and the extra lift is present. At fixed $t$ the lengths of the allowed intervals in $v,w$ are $2-4|t|$ and $2-2|t|$. The volume is
 
 $$
-r^3\int_{-1/2}^{1/2}(2-4|t|)(2-2|t|)\,dt=\frac53r^3.
+r^3\int_{-1/2}^{1/2}(2-4|t|)(2-2|t|)\ \mathrm{d}t=\frac53r^3.
 $$
 
 Interchanging $x$ and $y$ gives an equal volume for $N_y$. Both maps are injective and their images have different inactive coordinates. Thus Section 2 contributes at least $(10/3)r^3/p+o(p^2)$ extra lifts beyond $\sum g$.
@@ -256,7 +256,7 @@ Interchanging $x$ and $y$ gives an equal volume for $N_y$. Both maps are injecti
 The residues with $m=3,u<3$ fill the portion of $[-r,r]^3$ where the range of the three coordinates exceeds $r$. For each of the six orderings and a fixed range $t$, the minimum varies over an interval of length $2r-t$ and the middle coordinate over one of length $t$. Ties have zero volume. Thus the volume is
 
 $$
-6\int_r^{2r}(2r-t)t\,dt=4r^3.
+6\int_r^{2r}(2r-t)t\ \mathrm{d}t=4r^3.
 $$
 
 The two boxes have total volume $2(r/2)^3=r^3/4$. Each region contributes one net lift per point of $S$. Combining all terms gives
@@ -288,12 +288,12 @@ This proves the theorem.
 
 [Patch.lean](lean/Patch.lean.in) orients the chain in the triangle with a leaf by looking directly at the sign of the inactive coordinate at the reflected residue. This agrees with Section 3 because $P_k-P_i$ has the opposite sign to $P_i$ when both are small and their difference is large.
 
-[Volumes.lean](lean/Volumes.lean) uses a discrete lower bound for the chains. With $h$ a positive integer small relative to $r$, put $s=\lfloor(r-4h)/2\rfloor$. For each index $a\in\{0,\ldots,2s-1\}$ the two possible coordinate values are
+[Volumes.lean](lean/Volumes.lean) uses a discrete lower bound for the chains. With $h$ a positive integer small relative to $r$, put $s=\lfloor(r-4h)/2\rfloor$. For each index $a\in\lbrace 0,\ldots,2s-1\rbrace$ the two possible coordinate values are
 
 $$
 a-r+h,\qquad a+r-h-2s.
 $$
 
-The first is negative and the second positive. Choose an index for each coordinate and then choose the signs. Whenever a positive value has an index at least as large as that of a negative value, the difference is at least $2r-2h-2s\ge r+2h$. After any shift in $\{0,\ldots,h-1\}^3$ all coordinates remain small and a large difference persists. At most four of the eight sign choices can fail the index test. Indeed, after sorting by increasing index, all positive signs would have to precede all negative signs, with only four possible cuts. Distinct successful choices give distinct points, hence at least $4(2s)^3$ points before averaging over shifts. The boxes supply another $2s^3$. These bounds give the same leading terms as the volumes when $h/p\to0$.
+The first is negative and the second positive. Choose an index for each coordinate and then choose the signs. Whenever a positive value has an index at least as large as that of a negative value, the difference is at least $2r-2h-2s\ge r+2h$. After any shift in $\lbrace 0,\ldots,h-1\rbrace^3$ all coordinates remain small and a large difference persists. At most four of the eight sign choices can fail the index test. Indeed, after sorting by increasing index, all positive signs would have to precede all negative signs, with only four possible cuts. Distinct successful choices give distinct points, hence at least $4(2s)^3$ points before averaging over shifts. The boxes supply another $2s^3$. These bounds give the same leading terms as the volumes when $h/p\to0$.
 
 [Limit.lean](lean/Limit.lean.in) takes a prime in a short relative interval with the same upper endpoint $11(n-1)/13$. Any prime in the prescribed interval suffices.
