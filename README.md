@@ -2,7 +2,7 @@
 
 ## A lower bound for all sufficiently large cubes
 
-[**Shifted cells**](asymptotic/cells/README.md) · [Proof](asymptotic/cells/PROOF.md) · [PDF, 5 pages](asymptotic/cells/shifted-cells.pdf) · [Lean verification](asymptotic/cells/lean/README.md) · [Release](https://github.com/knutimon/no-three-in-line-cubes/releases/tag/cells-v1.0.0)
+[**Shifted cells**](asymptotic/cells/README.md) · [Proof](asymptotic/cells/PROOF.md) · [PDF, 5 pages](asymptotic/cells/shifted-cells.pdf) · [Lean verification](asymptotic/cells/lean/README.md) · [Release](https://github.com/knutimon/no-three-in-line-cubes/releases/tag/cells-v1.0.1)
 
 **This research note was produced primarily by AI (OpenAI Codex and Anthropic Claude) under the direction of Knut-Martin Rasmussen. It has not been peer reviewed.** [Full contributions and AI disclosure](asymptotic/cells/README.md#contributions-and-ai-disclosure)
 

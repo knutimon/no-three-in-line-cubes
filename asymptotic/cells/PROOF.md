@@ -33,7 +33,7 @@ $$
 Keep precisely the $X\in\mathbb Z^3$ with $F(X)=k$ modulo $p$ for which $U=C+MX/p$ lies in a chosen cell. Thus no boundary points are used. Each coordinate satisfies
 
 $$
--C_i p/M<X_i<(L-C_i)p/M.
+(L-C_i)p/M > X_i > -C_i p/M.
 $$
 
 At the end translate every point by the same integer vector with coordinates $\lfloor C_i p/M\rfloor$. The translated coordinates are integers strictly between $-1$ and $Lp/M$. A cube of side $\lfloor Lp/M\rfloor+2$ suffices. This translation preserves collinearity and cardinality. Doing the geometry before translation keeps the centre exact.

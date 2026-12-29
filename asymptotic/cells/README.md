@@ -1,6 +1,6 @@
 # Shifted cells for the no-three-in-line problem in the integer cube
 
-**Research note · 29 December 2026 · [Version 1.0.0](https://github.com/knutimon/no-three-in-line-cubes/releases/tag/cells-v1.0.0)**
+**Research note · 29 December 2026 · [Version 1.0.1](https://github.com/knutimon/no-three-in-line-cubes/releases/tag/cells-v1.0.1)**
 
 **This work was produced primarily by AI (OpenAI Codex and Anthropic Claude) under the direction of Knut-Martin Rasmussen. It has not been peer reviewed.** [Contributions and prior work](#contributions-and-ai-disclosure)
 
@@ -56,4 +56,4 @@ These references acknowledge prior work. They imply no endorsement of this note.
 
 ## Suggested citation
 
-*Shifted cells for the no-three-in-line problem in the integer cube*. Research note, 29 December 2026, [cells-v1.0.0](https://github.com/knutimon/no-three-in-line-cubes/releases/tag/cells-v1.0.0). Directed by Knut-Martin Rasmussen. Produced primarily by OpenAI Codex and Anthropic Claude. Not peer reviewed. Please cite Usta and 00sodj directly when using their work. The repository's root citation concerns the separate finite dataset.
+*Shifted cells for the no-three-in-line problem in the integer cube*. Research note, 29 December 2026, [cells-v1.0.1](https://github.com/knutimon/no-three-in-line-cubes/releases/tag/cells-v1.0.1). Directed by Knut-Martin Rasmussen. Produced primarily by OpenAI Codex and Anthropic Claude. Not peer reviewed. Please cite Usta and 00sodj directly when using their work. The repository's root citation concerns the separate finite dataset.
