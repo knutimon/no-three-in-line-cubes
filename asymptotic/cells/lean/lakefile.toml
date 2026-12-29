@@ -1,0 +1,74 @@
+name = "cubeDensity"
+version = "1.0.0"
+defaultTargets = ["Bound20", "Bound36"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "CubeDensity"
+
+[[lean_lib]]
+name = "TileBase"
+
+[[lean_lib]]
+name = "TileBits"
+
+[[lean_lib]]
+name = "Data20"
+
+[[lean_lib]]
+name = "TileCount"
+
+[[lean_lib]]
+name = "TileOffsets"
+
+[[lean_lib]]
+name = "TileCheck"
+
+[[lean_lib]]
+name = "Check20"
+
+[[lean_lib]]
+name = "TileSafe"
+
+[[lean_lib]]
+name = "Table20"
+
+[[lean_lib]]
+name = "TileShapes"
+
+[[lean_lib]]
+name = "TileBridge"
+
+[[lean_lib]]
+name = "TileLine"
+
+[[lean_lib]]
+name = "TileMove"
+
+[[lean_lib]]
+name = "TileVolume"
+
+[[lean_lib]]
+name = "TileSum"
+
+[[lean_lib]]
+name = "TileLimit"
+
+[[lean_lib]]
+name = "TileTheorem"
+
+[[lean_lib]]
+name = "Bound20"
+
+[[lean_lib]]
+name = "Data36"
+
+[[lean_lib]]
+name = "Table36"
+
+[[lean_lib]]
+name = "Bound36"

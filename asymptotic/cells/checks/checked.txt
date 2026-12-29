@@ -1,0 +1,16 @@
+selected 74661 nonisotropic pairs 5376 shapes 36
+Counter({(1, 0, 1): 1462, (1, 1, 0): 1457, (0, 1, 1): 1443, (1, -1, 0): 870, (1, 0, -1): 72, (0, 1, -1): 72})
+offsets Counter({1: 24, 25: 8, 26: 4})
+centre (2, 12, 12) interior meetings 9099 conflicts 0 first None
+centre (2, 2, 2) interior meetings 9969 conflicts 1480 first ((0, 20, 20), 0, (20, 0, 20), (20, 0, 20), 2)
+selected 452140 pairs 38816 constant 113035/104544
+centre (4, 22, 22) interior meetings 76522 conflicts 0 first None
+centre (4, 4, 4) interior meetings 82821 conflicts 10772 first ((0, 36, 0), 2, (36, 0, 0), (0, 36, 0), 0)
+M=20 L=24 N=74661 fraction=24887/23040 sha256=acdaea126967ff7661b5b60a78d4c90629cc854662b73705a5d932c8ed85128f
+M=36 L=44 N=452140 fraction=113035/104544 sha256=b05311b26e884aedd9ea8aaac7dc618cc3850e0c439f6bb68741b9125eaaba5c
+selected 74661 bits 82944
+selected 452140 bits 511103
+Data20.lean reproduced byte for byte
+Data36.lean reproduced byte for byte
+TileOffsets.lean reproduced byte for byte
+TileShapes.lean reproduced byte for byte

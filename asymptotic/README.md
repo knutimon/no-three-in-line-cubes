@@ -1,5 +1,7 @@
 # A lower bound for the no-three-in-line problem in the integer cube
 
+> **Follow-up.** The [shifted-cell construction](cells/README.md) proves the stronger lower bound $113035/104544$ with a separate [Lean proof](cells/lean/Bound36.lean).
+
 **Research note · 29 December 2026**  
 Project direction and publication by Knut-Martin Rasmussen. AI systems developed the construction, wrote the proofs and prepared this note. [Full contribution statement](#contributions-and-ai-disclosure)
 

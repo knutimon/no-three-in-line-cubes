@@ -1,0 +1,29 @@
+Initial environment excludes the project theorems and definitions.
+CubeDensity: replay OK (920 entries)
+TileBase: replay OK (39 entries)
+TileBits: replay OK (3 entries)
+Data20: replay OK (1 entries)
+TileCount: replay OK (40 entries)
+TileOffsets: replay OK (8 entries)
+TileCheck: replay OK (9 entries)
+Check20: replay OK (4 entries)
+TileSafe: replay OK (32 entries)
+Table20: replay OK (1 entries)
+TileShapes: replay OK (874 entries)
+TileBridge: replay OK (52 entries)
+TileLine: replay OK (62 entries)
+TileMove: replay OK (15 entries)
+TileVolume: replay OK (83 entries)
+TileSum: replay OK (3 entries)
+TileLimit: replay OK (23 entries)
+TileTheorem: replay OK (3 entries)
+Bound20: replay OK (3 entries)
+Data36: replay OK (1 entries)
+Table36: replay OK (23 entries)
+Bound36: replay OK (2 entries)
+Checked: Cube.bound20
+Checked: Cube.eventual108
+Checked: Cube.above108
+Checked: Cube.bound36
+Checked: Cube.eventual36
+Checked: Cube.Tiles.checked_bound

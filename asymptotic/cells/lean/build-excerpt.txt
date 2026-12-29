@@ -1,0 +1,31 @@
+Lean 4.36.0, selected output of lake build after building the two targets.
+Upstream warnings about Mathlib imports and routine progress messages omitted.
+
+info: Check20.lean:8:0: 'Cube.Tiles.passes20' does not depend on any axioms
+info: Check20.lean:9:0: 'Cube.Tiles.wrongCenter' does not depend on any axioms
+info: Table20.lean:10:0: 'Cube.Tiles.table20' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TileTheorem.lean:46:0: 'Cube.Tiles.checked_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bound20.lean:26:0: def Cube.Good : ℕ → Finset (Pt ℕ) → Prop :=
+fun n S =>
+  (∀ A ∈ S, A.x < n ∧ A.y < n ∧ A.z < n) ∧
+    ∀ A ∈ S, ∀ B ∈ S, ∀ C ∈ S, A ≠ B → A ≠ C → B ≠ C → ¬Collinear ℝ {xyz A, xyz B, xyz C}
+info: Bound20.lean:27:0: def Cube.xyz : Pt ℕ → ℝ × ℝ × ℝ :=
+fun P => (↑P.x, ↑P.y, ↑P.z)
+info: Bound20.lean:28:0: def Cube.maxPoints : ℕ → ℕ :=
+fun n => (eligible n).sup card
+info: Bound20.lean:29:0: Cube.eligible_iff {n : ℕ} {S : Finset (Pt ℕ)} : S ∈ eligible n ↔ Good n S
+info: Bound20.lean:30:0: Cube.attained (n : ℕ) : ∃ S, Good n S ∧ maxPoints n = #S
+info: Bound20.lean:31:0: Cube.bound20 : 24887 / 23040 ≤ liminf (fun n => ↑(maxPoints n) / ↑n ^ 2) atTop
+info: Bound20.lean:32:0: Cube.above108 : 27 / 25 < liminf (fun n => ↑(maxPoints n) / ↑n ^ 2) atTop
+info: Bound20.lean:33:0: Cube.eventual108 : ∀ᶠ (n : ℕ) in atTop, ∃ S, Good n S ∧ 27 / 25 * ↑n ^ 2 ≤ ↑(#S)
+info: Bound20.lean:34:0: 'Cube.bound20' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bound20.lean:35:0: 'Cube.above108' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bound20.lean:36:0: 'Cube.eventual108' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Table36.lean:48:0: 'Cube.Tiles.count36' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Table36.lean:49:0: 'Cube.Tiles.passes36' depends on axioms: [propext]
+info: Table36.lean:50:0: 'Cube.Tiles.table36' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bound36.lean:24:0: Cube.bound36 : 113035 / 104544 ≤ liminf (fun n => ↑(maxPoints n) / ↑n ^ 2) atTop
+info: Bound36.lean:25:0: Cube.eventual36 (ε : ℝ) (hε : 0 < ε) : ∀ᶠ (n : ℕ) in atTop, ∃ S, Good n S ∧ (113035 / 104544 - ε) * ↑n ^ 2 ≤ ↑(#S)
+info: Bound36.lean:26:0: 'Cube.bound36' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Bound36.lean:27:0: 'Cube.eventual36' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (7737 jobs).

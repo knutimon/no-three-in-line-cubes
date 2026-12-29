@@ -1,0 +1,14 @@
+Mathlib.Algebra.BigOperators.Group.Finset.Basic
+Mathlib.Algebra.BigOperators.Ring.Finset
+Mathlib.Data.Finset.Card
+Mathlib.Data.Finset.Prod
+Mathlib.Data.Finset.Sigma
+Mathlib.Data.ZMod.Basic
+Mathlib.FieldTheory.Finite.Basic
+Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+Mathlib.NumberTheory.LSeries.WeakPNT
+Mathlib.Tactic.DeriveFintype
+Mathlib.Tactic.FieldSimp
+Mathlib.Tactic.Linarith
+Mathlib.Tactic.LinearCombination
+Mathlib.Tactic.Ring

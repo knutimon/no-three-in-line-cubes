@@ -1,5 +1,7 @@
 # A lower bound for the no-three-in-line problem in the integer cube
 
+> **Follow-up.** The [shifted-cell construction](cells/README.md) proves the stronger lower bound $113035/104544$ with a separate [Lean proof](cells/lean/Bound36.lean).
+
 [Contributions, AI disclosure and prior work](README.md#contributions-and-ai-disclosure) · [Lean statement](lean/CubeBound.lean) · [Numerical checks](checks/README.md)
 
 **Theorem.** Let $a(n)$ be the maximum size of a subset of $\lbrace 0,\ldots,n-1\rbrace^3$ with no three distinct points on a common line in $\mathbb R^3$. The restriction applies to every direction and to unequal as well as equal spacings. Then

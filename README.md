@@ -1,20 +1,24 @@
-# No three in line in large cubes
+# No three in line in integer cubes
 
 ## A lower bound for all sufficiently large cubes
 
-[**Read the research note**](asymptotic/README.md) · [Proof](asymptotic/PROOF.md) · [Lean verification](asymptotic/lean/README.md) · [Contributions and AI disclosure](asymptotic/README.md#contributions-and-ai-disclosure)
+[**Shifted cells**](asymptotic/cells/README.md) · [Proof](asymptotic/cells/PROOF.md) · [PDF, 5 pages](asymptotic/cells/shifted-cells.pdf) · [Lean verification](asymptotic/cells/lean/README.md) · [Release](https://github.com/knutimon/no-three-in-line-cubes/releases/tag/cells-v1.0.0)
 
-Let $a(n)$ be the largest number of points in an $n \times n \times n$ integer cube with no three on a straight line. The note proves
+**This research note was produced primarily by AI (OpenAI Codex and Anthropic Claude) under the direction of Knut-Martin Rasmussen. It has not been peer reviewed.** [Full contributions and AI disclosure](asymptotic/cells/README.md#contributions-and-ai-disclosure)
+
+Let $a(n)$ be the largest number of points in an $n \times n \times n$ integer cube with no three on a straight line. The [Lean theorem](asymptotic/cells/lean/Bound36.lean) proves
 
 $$
-\liminf_{n\to\infty}\frac{a(n)}{n^2}\ge\frac{23983}{22308}=1.075085171\ldots
+\liminf_{n\to\infty}\frac{a(n)}{n^2}\ge\frac{113035}{104544}=1.0812193908\ldots
 $$
 
-The construction builds on [Umit Kaan Usta’s surface](https://github.com/umitkaanusta/no-three-in-cube/blob/b4c494acd79c509dd2a609fa3306aeddcf0b7a1f/learnings/latin/main.tex) and [00sodj’s proof of 103/96](https://github.com/00sodj/no-three-in-line-3d-lean/tree/f182762ef1ba942775bd124080d81f0613e5e878/CubeDensity). Knut-Martin Rasmussen directed the project. OpenAI Codex developed the construction and proofs. The note details the roles of Claude and Google Antigravity as well. The theorem has been checked in Lean. No human peer review is claimed.
+For every sufficiently large $n$ there is therefore a set of at least $1.081219 n^2$ points. The proof combines [Umit Kaan Usta's finite-field surface](https://github.com/umitkaanusta/no-three-in-cube/blob/b4c494acd79c509dd2a609fa3306aeddcf0b7a1f/learnings/latin/main.tex#L35-L51) and [00sodj's CubeDensity construction for 103/96](https://github.com/00sodj/no-three-in-line-3d-lean/tree/f182762ef1ba942775bd124080d81f0613e5e878/CubeDensity) with a shifted grid and two [finite cell tables](asymptotic/cells/checks/README.md).
+
+The [earlier note proving 23983/22308](asymptotic/README.md) and its [Lean proof](asymptotic/lean/README.md) remain available.
 
 ## Finite point sets for sides 14 to 24
 
-The research note above is separate from the v1.2.0 dataset below.
+The research notes above are separate from the v1.2.0 dataset below.
 
 **[Read the illustrated data note (PDF, 6 pages)](No-three-in-line-cubes-v1.2.0.pdf)** · [Download coordinates and code (ZIP)](https://github.com/knutimon/no-three-in-line-cubes/releases/download/v1.2.0/no-three-in-line-cubes-v1.2.0.zip)
 
